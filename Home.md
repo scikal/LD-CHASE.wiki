@@ -100,7 +100,7 @@ As described in our manuscript, LD-PGTA overcomes the sparse nature of low-cover
 
 ## Download VCF files from the 1000 Genome Project Phase 3 ##
 
-VCF files from the 1000 Genome Project Phase 3 aligned against GRCh38/hg38:
+VCF files from the [1000 Genome Project Phase 3](https://www.internationalgenome.org/announcements/3202-samples-at-high-coverage-from-NYGC/) aligned against GRCh38/hg38:
 
 `wget 'ftp://ftp.sra.ebi.ac.uk/vol1/ERZ822/ERZ822766/*'`
 
