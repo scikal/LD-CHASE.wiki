@@ -1,7 +1,7 @@
 ## Table of Contents  
 
 #### Introduction
-[What is LD-PGTA?](#background)
+[What is CONTRAST-CROSSOVERS?](#background)
 
 #### Tutorial
 [Stage 1: Sequence alignment](#seq_alignment) \
@@ -15,7 +15,7 @@
 [Description of the IMPUTE2 format for reference panels](#IMPUTE2) \
 [Generating IMPUTE2 reference panels from a VCF file](#"VCF2IMPUTE")
 
-# What is LD-PGTA? #
+# What is CONTRAST-CROSSOVERS? #
 <a name="background"/>
 
 Extra or missing chromosomes—a phenomenon termed aneuploidy—frequently arises during human meiosis and embryonic mitosis and is the leading cause of pregnancy loss, including in the context of *in vitro* fertilization (IVF). While meiotic aneuploidies affect all cells and are deleterious, mitotic errors generate mosaicism, which may be compatible with healthy live birth. Large-scale abnormalities such as triploidy and haploidy also contribute to adverse pregnancy outcomes, but remain hidden from standard sequencing-based approaches to preimplantation genetic testing (PGT-A). The ability to reliably distinguish meiotic and mitotic aneuploidies, as well as abnormalities in genome-wide ploidy may thus prove valuable for enhancing IVF outcomes. Here, we describe a statistical method for distinguishing these forms of aneuploidy based on analysis of low-coverage whole-genome sequencing data, which is the current standard in the field. Our approach overcomes the sparse nature of the data by leveraging allele frequencies and linkage disequilibrium (LD) measured in a population reference panel. The method, which we term LD-informed PGT-A (LD-PGTA), retains high accuracy down to coverage as low as 0.05x and at higher coverage can also distinguish between meiosis I and meiosis II errors based on signatures spanning the centromeres. LD-PGTA provides fundamental insight into the origins of human chromosome abnormalities, as well as a practical tool with the potential to improve genetic testing during IVF.
@@ -100,15 +100,18 @@ As described in our manuscript, LD-PGTA overcomes the sparse nature of low-cover
 
 ## Download VCF files from the 1000 Genome Project Phase 3 ##
 
-VCF files from the [1000 Genome Project Phase 3](https://www.internationalgenome.org/announcements/3202-samples-at-high-coverage-from-NYGC/) aligned against GRCh38/hg38:
+VCF files from the [1000 Genome Project Phase 3 aligned against GRCh38/hg38](https://www.internationalgenome.org/data-portal/data-collection/30x-grch38):
 
-`wget 'ftp://ftp.sra.ebi.ac.uk/vol1/ERZ822/ERZ822766/*'`
+`wget 'http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20201028_3202_phased/*'`
 
-This call set is also available from: 
+A table with Pedigree information:
 
-[http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000_genomes_project/release/20190312_biallelic_SNV_and_INDEL/](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000_genomes_project/release/20190312_biallelic_SNV_and_INDEL/).
+[http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/1kGP.3202_samples.pedigree_info.txt](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/1kGP.3202_samples.pedigree_info.txt).
 
-Reference: [Variant calling on the GRCh38 assembly with the data from phase three of the 1000 Genomes Project](https://wellcomeopenresearch.org/articles/4-50/v2)
+**Since individuals in the reference panel are assumed to be unrelated, only sample IDs with a fatherID=0 and motherID=0 should be included. **
+
+Reference: [High coverage whole genome sequencing of the expanded 1000 Genomes Project cohort including 602 trios
+](https://www.biorxiv.org/content/10.1101/2021.02.06.430068v1)
 
 ## Generate list of individuals to include in the creation of the reference panel ##
 
