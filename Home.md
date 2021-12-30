@@ -270,7 +270,6 @@ positive and negative rates are calculated for each value it takes.
 
 | Optional argument  | Description |
 | --- | --- |
-
 | `--number-of-bins` | _ The genome is divided into bins and for each bin a ROC curve is calculated._ |
 | `--compress` | _Output compressed via gzip, bzip2 or uncompressed. Default is uncompressed._ |
 | `--ancestral-makeup` | _Apply a criterion for the ancestral makeup: \\ a. For non-admixtures the argument consists a single superpopulation, e.g., EUR. \\ b. For recent admixtures the argument consists two superpopulations, e.g., EUR EAS. \\ c. For distant admixtures the argument consists of the superpoplations and their proportions, e.g, EUR 0.8 EAS 0.1 SAS 0.1._ |
