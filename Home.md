@@ -268,9 +268,15 @@ is made if the bounds of the confidence interval lie on the positive (negative)
 side of the number line. In each bin, the z-score is varied and the balanced
 positive and negative rates are calculated for each value it takes. 
 
+We run the script with the following arguments and flags:
+
+`python BALANCED_ROC_CURVE.py ~/results/non_masked/nonadmixed_EAS_chr16/ nonadmixed_EAS_chr16.p`
+
+where the first argument is the path of a directory that contains LLR files with simulated scenarios and the second argument is the output filename. In addition, the following optional arguments are supported:
+
 | Optional argument  | Description |
 | --- | --- |
-| `--number-of-bins` | _ The genome is divided into bins and for each bin a ROC curve is calculated._ |
+| `--number-of-bins` | _The genome is divided into bins and for each bin a ROC curve is calculated._ |
 | `--compress` | _Output compressed via gzip, bzip2 or uncompressed. Default is uncompressed._ |
 | `--ancestral-makeup` | _Apply a criterion for the ancestral makeup: <br/> a. For non-admixtures the argument consists a single superpopulation, e.g., EUR. <br/> b. For recent admixtures the argument consists two superpopulations, e.g., EUR EAS. <br/> c. For distant admixtures the argument consists of the superpoplations and their proportions, e.g, EUR 0.8 EAS 0.1 SAS 0.1._ |
 | `--chr-id` | _Apply a criterion for the chromosome number, e.g., chrX._ |
