@@ -272,7 +272,7 @@ positive and negative rates are calculated for each value it takes.
 | --- | --- |
 | `--number-of-bins` | _ The genome is divided into bins and for each bin a ROC curve is calculated._ |
 | `--compress` | _Output compressed via gzip, bzip2 or uncompressed. Default is uncompressed._ |
-| `--ancestral-makeup` | _Apply a criterion for the ancestral makeup: \\ a. For non-admixtures the argument consists a single superpopulation, e.g., EUR. \\ b. For recent admixtures the argument consists two superpopulations, e.g., EUR EAS. \\ c. For distant admixtures the argument consists of the superpoplations and their proportions, e.g, EUR 0.8 EAS 0.1 SAS 0.1._ |
+| `--ancestral-makeup` | _Apply a criterion for the ancestral makeup: <br/> a. For non-admixtures the argument consists a single superpopulation, e.g., EUR. <br/> b. For recent admixtures the argument consists two superpopulations, e.g., EUR EAS. <br/> c. For distant admixtures the argument consists of the superpoplations and their proportions, e.g, EUR 0.8 EAS 0.1 SAS 0.1._ |
   
   parser.add_argument('-i', '--chr-id', type=str, metavar='STR',
                         help='Apply a criterion for the chromosome number, e.g., chrX.')
