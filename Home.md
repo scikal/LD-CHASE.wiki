@@ -12,6 +12,7 @@
 
 #### Additional documentation
 [Simulating various forms of trisomy](#simulate) \
+[ROC analysis](#ROC_analysis) \
 [Description of the IMPUTE2 format for reference panels](#IMPUTE2) \
 [Generating IMPUTE2 reference panels from a VCF file](#"VCF2IMPUTE")
 
@@ -252,6 +253,23 @@ We run the script with the following arguments and flags:
 
 where the first argument is the filename of a legend file, describing the SNPs. The second argument is the filename of the IMPUTE2 haplotypes file, which contains a table of haplotypes. The thirds argument is the filename of the IMPUTE2 samples file, which lists the individuals. The forth and fifth arguments are the chromosome ID and sample ID, respectively. 
 
+# Creating Balanced ROC curves #
+<a name="ROC_analysis"/>
+
+Based on simulated data that was created by MIX_HAPLOIDS and analyzed by
+DETECT_CROSSOVERS, Balanced ROC curves for predicting BPH (both parental
+homologs) and SPH (single parental homologs) are creared.
+
+The balanced ROC curve is a plot of BTPR vs. BFPR, where BTPR &#8801; 0.5(TPR<sub>BPH</sub> + TPR<sub>SPH</sub>) and BFPR &#8801; 0.5(FPR<sub>BPH</sub> + FPR<sub>SPH</sub>)
+
+The genome is divided into bins. For each simulated data, the mean LLR and the
+standard deviation for a bin are calculated. A positive (negative) prediction
+is made if the bounds of the confidence interval lie on the positive (negative)
+side of the number line. In order to determine the optimal a confidence
+level, the z-score is varied and the balanced positive and negative rates are
+calculated for each value that is takes. For each z-score the balanced
+positive and negative rates are averaged across the bins. Then, averaged rates
+are used for creating a balanced ROC curve.
 
 # Description of the IMPUTE2 format for reference panels #
 <a name="IMPUTE2"/>
