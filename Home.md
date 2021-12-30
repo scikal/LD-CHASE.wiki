@@ -12,7 +12,7 @@
 
 #### Additional documentation
 [Simulating various forms of trisomy](#simulate) \
-[ROC analysis](#ROC_analysis) \
+[Balanced ROC analysis](#ROC_analysis) \
 [Description of the IMPUTE2 format for reference panels](#IMPUTE2) \
 [Generating IMPUTE2 reference panels from a VCF file](#"VCF2IMPUTE")
 
@@ -253,7 +253,7 @@ We run the script with the following arguments and flags:
 
 where the first argument is the filename of a legend file, describing the SNPs. The second argument is the filename of the IMPUTE2 haplotypes file, which contains a table of haplotypes. The thirds argument is the filename of the IMPUTE2 samples file, which lists the individuals. The forth and fifth arguments are the chromosome ID and sample ID, respectively. 
 
-# Creating Balanced ROC curves #
+# Balanced ROC Analysis #
 <a name="ROC_analysis"/>
 
 Based on simulated scenario that was created by MIX_HAPLOIDS and analyzed by
@@ -267,6 +267,32 @@ standard deviation for a bin are calculated. A positive (negative) prediction
 is made if the bounds of the confidence interval lie on the positive (negative)
 side of the number line. In each bin, the z-score is varied and the balanced
 positive and negative rates are calculated for each value it takes. 
+
+| Optional argument  | Description |
+| --- | --- |
+
+| `--number-of-bins` | _ The genome is divided into bins and for each bin a ROC curve is calculated._ |
+| `--compress` | _Output compressed via gzip, bzip2 or uncompressed. Default is uncompressed._ |
+| `--ancestral-makeup` | _Apply a criterion for the ancestral makeup: \\ a. For non-admixtures the argument consists a single superpopulation, e.g., EUR. \\ b. For recent admixtures the argument consists two superpopulations, e.g., EUR EAS. \\ c. For distant admixtures the argument consists of the superpoplations and their proportions, e.g, EUR 0.8 EAS 0.1 SAS 0.1._ |
+  
+  parser.add_argument('-i', '--chr-id', type=str, metavar='STR',
+                        help='Apply a criterion for the chromosome number, e.g., chrX.')
+    parser.add_argument('-w', '--window-size', type=int, metavar='INT', 
+                        help='Apply a criterion for the size of the genomic window.')
+    parser.add_argument('-s', '--subsamples', type=int, metavar='INT', 
+                        help='Apply a criterion for the number of subsamples per genomic window.')
+    parser.add_argument('-m', '--min-reads', type=int, metavar='INT',
+                        help='Apply a criterion for the minimal number of reads per homolog, admitting non-zero score.')
+    parser.add_argument('-M', '--max-reads', type=int, metavar='INT',
+                        help='Apply a criterion for the maximal number of sampled reads per homolog and per bootstrap iteration.')
+    parser.add_argument('-f', '--min-HF', type=float, metavar='FLOAT',
+                        help='Apply a criterion for the minimal haplotype frequency.')
+    parser.add_argument('-S', '--min-score', type=int, metavar='INT',
+                        help='Apply a criterion for the minimal score of a read.')
+    parser.add_argument('-l', '--read-length', type=int, metavar='INT',  
+                        help='Apply a criterion for the number of base pairs in read.')
+    parser.add_argument('-d', '--depth', type=float, metavar='FLOAT',  
+                        help='Apply a criterion for the depth of coverage per homolog.')
 
 # Description of the IMPUTE2 format for reference panels #
 <a name="IMPUTE2"/>
