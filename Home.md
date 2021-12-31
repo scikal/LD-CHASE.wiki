@@ -118,7 +118,7 @@ Create an IMPUTE2 SAMPLE file, as explained in this [section](#IMPUTE2). In orde
 
 ## Generate a reference panel ##
 
-The script `MAKE_REF_PANEL.py` creates reference panels for Contrast-Crossovers, using phased genotypes in VCF files. The reference panels of Contrast-Crossovers follow the structure of the IMPUTE2 format, but are encoded as binary files for efficient storage and retrieval.
+The script `MAKE_REF_PANEL.py` creates reference panels for Contrast-Crossovers, using phased genotypes in VCF files. A reference panel of Contrast-Crossovers follow the structure of the IMPUTE2 format and consist of three files: samples, legend and haplotypes. However,the reference panel is stored as binary files for efficient storage and retrieval.
 
 We run the script with the following arguments and flags:
 
@@ -132,6 +132,7 @@ In addition, the following flags are supported:
 | --- | --- |
 | `--output-directory <PATH>` | _The directory in which the reference panel would be created._ |
 | `--force-module cyvcf2/bcftools/pysam`| _By deafult cyvcf2 module would be used. This allows to use pysam or bcftools instead._ |
+
 
 # Stage 3: Tabulation of allele observations at known SNPs #
 <a name="obs_tab"/>
