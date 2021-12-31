@@ -91,8 +91,6 @@ Next, we create an index from the BAM file with the samtools index subcommand:
 
 `samtools index SRR6676163.sorted.bam SRR6676163.sorted.bai`
 
-Source: http://bioinformatics-core-shared-training.github.io/cruk-bioinf-sschool/Day1/Sequence%20Alignment_July2015_ShamithSamarajiwa.pdf and http://genomeintelligence.org/?p=1486
-
 # Stage 2: Construction of the reference panel #
 <a name="ref_panel"/>
 As described in our manuscript, LD-PGTA overcomes the sparse nature of low-coverage data by using information about allele frequencies and haplotype structure as measured in a population reference panel. Here we demonstrate the construction of such a reference panel using data from the 1000 Genomes Project.
