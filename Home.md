@@ -112,7 +112,7 @@ Reference: [High coverage whole genome sequencing of the expanded 1000 Genomes P
 
 ## Generate list of individuals to include in the creation of the reference panel ##
 
-Create an IMPUTE2 SAMPLE file, as explained in this [section](#IMPUTE2). In order to generate such a list for the 1000 genome project phase 1\3 visit https://www.internationalgenome.org/data-portal/sample.
+Create an IMPUTE2 SAMPLE file, as explained in this [section](#IMPUTE2). In order to generate such a list for the 1000 genome project phase 3 visit https://www.internationalgenome.org/data-portal/sample.
 
 **One important note**: the columns of sample file for population, group, and sex expected to be filled by the user. LD-PGTA uses the values in the group column to differentiate between samples that are associated to distinct super-populations, and thus providing this information is required.
 
