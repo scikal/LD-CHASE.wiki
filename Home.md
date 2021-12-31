@@ -1,7 +1,7 @@
 ## Table of Contents  
 
 #### Introduction
-[What is CONTRAST-CROSSOVERS?](#background)
+[What is Contrast-Crossovers?](#background)
 
 #### Tutorial
 [Stage 1: Sequence alignment](#seq_alignment) \
