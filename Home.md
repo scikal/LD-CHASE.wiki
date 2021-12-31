@@ -43,7 +43,7 @@ We next prepare a primary assembly of the reference genome hg38 (here GRCh38/hg3
 `cat chroms/* > hg38_primary.fa`\
 `rf -rf chroms`\
 
-> Primary assembly refers to the collection of (1) assembled chromosomes, (2) unlocalized and (3) unplaced sequences. It represents a non-redundant haploid genome. For more information check the article about [ Reference Genome Components ](https://gatk.broadinstitute.org/hc/en-us/articles/360041155232-Reference-Genome-Components) by the GATK Team.
+> Primary assembly refers to the collection of assembled chromosomes, unlocalized and unplaced sequences. It represents a non-redundant haploid genome. For more information check the article about [ Reference Genome Components ](https://gatk.broadinstitute.org/hc/en-us/articles/360041155232-Reference-Genome-Components) by the GATK Team.
 
 
 ## Creating the fasta index file ##
