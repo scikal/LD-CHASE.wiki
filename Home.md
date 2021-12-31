@@ -52,7 +52,7 @@ We use the faidx command from samtools to prepare the FASTA index file. This ind
 
 `samtools faidx hg38.fa`
 
-## Prepare the reference index for BWA/minimap2##
+## Prepare the reference index for BWA and minimap2 ##
 For reads shorter than 70 bp we use the software BWA. The reference index is created from the reference genome FASTA by executing:
 
 `bwa index -p hg38bwaidx -a bwtsw hg38.fa`
