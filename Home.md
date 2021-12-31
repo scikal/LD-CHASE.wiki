@@ -93,7 +93,7 @@ Next, we create an index from the BAM file with the samtools index subcommand:
 
 # Stage 2: Construction of the reference panel #
 <a name="ref_panel"/>
-As described in our manuscript, LD-PGTA overcomes the sparse nature of low-coverage data by using information about allele frequencies and haplotype structure as measured in a population reference panel. Here we demonstrate the construction of such a reference panel using data from the 1000 Genomes Project.
+As described in our manuscript, Contrast-Crossovers overcomes the sparse nature of low-coverage data by using information about allele frequencies and haplotype structure as measured in a population reference panel. Here we demonstrate the construction of such a reference panel using data from the 1000 Genomes Project.
 
 ## Download VCF files from the 1000 Genome Project Phase 3 ##
 
@@ -114,7 +114,7 @@ Reference: [High coverage whole genome sequencing of the expanded 1000 Genomes P
 
 Create an IMPUTE2 SAMPLE file, as explained in this [section](#IMPUTE2). In order to generate such a list for the 1000 genome project phase 3 visit https://www.internationalgenome.org/data-portal/sample.
 
-**One important note**: the columns of sample file for population, group, and sex expected to be filled by the user. LD-PGTA uses the values in the group column to differentiate between samples that are associated to distinct super-populations, and thus providing this information is required.
+**One important note**: the columns of sample file for population, group, and sex expected to be filled by the user. Contrast-Crossovers uses the values in the group column to differentiate between samples that are associated to distinct super-populations, and thus providing this information is required.
 
 ## Generate a reference panel ##
 
