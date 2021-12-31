@@ -105,7 +105,7 @@ A table with Pedigree information:
 
 [http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/1kGP.3202_samples.pedigree_info.txt](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/1kGP.3202_samples.pedigree_info.txt).
 
-**Since individuals in the reference panel are assumed to be unrelated, only sample IDs with a fatherID=0 and motherID=0 should be included.**
+**Since individuals in the reference panel are assumed to be unrelated, only sample IDs with a `fatherID=0` and `motherID=0` should be included.**
 
 Reference: [High coverage whole genome sequencing of the expanded 1000 Genomes Project cohort including 602 trios
 ](https://www.biorxiv.org/content/10.1101/2021.02.06.430068v1)
