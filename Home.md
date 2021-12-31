@@ -35,18 +35,13 @@ To demonstrate the use of LD-PGTA, we can obtain a trisomic sample from SRA.
 `fastq-dump ./SRR6676163.sra --gzip `
 
 ## Prepare a reference genome for alignment ##
-We next prepare a reference genome file (here GRCh38/hg38; UCSC release, Dec. 2013). In order to accelerate the alignment, we do not include unplaced sequences, centromeric sequences and alternates:
+We next prepare a primary assembly of the reference genome hg38 (here GRCh38/hg38 refers to the UCSC release, Dec. 2013):
 
-`wget 'ftp://hgdownload.cse.ucsc.edu/goldenPath/hg38/chromosomes/chr?.fa.gz'`\
-`wget 'ftp://hgdownload.cse.ucsc.edu/goldenPath/hg38/chromosomes/chr??.fa.gz'`\
-`gunzip *.fa.gz`\
-`cat *.fa > hg38.fa`\
-`rm chr*.fa`
-
-The complete GRCh38/hg38 (UCSC release, Dec. 2013) reference genome, which includes unplaced sequences, centromeric sequences and alternates, can be downloaded :
-
-`wget 'http://hgdownload.cse.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz'`\
-`gunzip hg38.fa.gz`
+`wget https://hgdownload.cse.ucsc.edu/goldenpath/hg38/bigZips/hg38.chromFa.tar.gz`
+`tar xvf hg38.chromFa.tar.gz`
+`rm chroms/*_alt.fa`
+`cat chroms/* > hg38_primary.fa`
+`rf -rf chroms`
 
 ## Creating the fasta index file ##
 
