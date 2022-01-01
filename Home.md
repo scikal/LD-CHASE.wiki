@@ -211,16 +211,38 @@ To further demonstrate and evaluate LD-PGTA and other methods, it can be useful 
 
 ## Creating mixtures of haploid sequences ##
 
-The script MIX_HAPLOIDS.py simulates observed bases at known SNP positions from an aneuploid cell, based on mixtures of haploid sequences. The simulation supports various aneuploidy configurations:
-1. Monosomy - a single copy of a chromosome.
-2. Disomy - two unmatched haplotypes.
-3. SPH (`single parental homolog') - trisomy with two identical haplotypes and one unique haplotype.
-4. BPH (`both parental homologs') - trisomy with three distinct haplotypes.
-5. Realistic meiotic-origin trisomy with recombination, characterized by a transitions between SPH to BPH tracts.
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description="Simulates an observation table of disomy and monosomy.", formatter_class=Formatter)
+    parser.add_argument('obs_filenames', metavar='OBS_FILENAME', type=str, nargs='+',
+                        help='Pickle files created by EXTRACT_GENOTYPES, containing base observations at known SNP positions. '
+                             'When simulating monosomy, the first given haploid would serve as the duplicated homolog.')
+    parser.add_argument('-d', '--depth', type=float,
+                        metavar='FLOAT', default=0.1,
+                        help='The average coverage per homolog (the coverage for disomy is twice the given value). Default value 0.1')
+    parser.add_argument('-l', '--read-length', type=int,
+                        metavar='INT', default=36,
+                        help='The number of base pairs (bp) sequenced from a DNA fragment. Default value 36.')
+    parser.add_argument('-s', '--scenarios', type=str, nargs='+',
+                        metavar='monosomy/disomy', default='disomy', choices=['monosomy','disomy'],
+                        help="The simulation supports two scenarios: monosomy/disomys. Default scenario is disomy."
+                             "Giving a both scenarios, e.g. \"disomy monosomy\" would create a batch of simulations."
+                             "In batch mode, the first observation table would be used to simulate monosomy.")
+    parser.add_argument('-o', '--output-filename', metavar='OUTPUT_FILENAME', type=str,
+                        help='Output filename. The default filename is a combination of both obs filenames.')
+    parser.add_argument('-c', '--compress', metavar='gz/bz2/unc', type=str, default='unc',  choices=['gz','bz2','unc'],
+                        help='Output compressed via gzip, bzip2 or uncompressed. Default is uncompressed.')
+    parser.add_argument('-a', '--distant-admixture', metavar='FLOAT FLOAT', nargs='+', default=[],
+                        help='Assume a distant admixture with a certain ancestry proportion, e.g, AFR 0.8 EUR 0.2. '
+                             'In addition, the order of observation tables that are given as arguments is important; '
+                             'Odd positions are associated with population 1, while even positions with population 2. '
+                             'For example, in order to simulate a monosomy case the observation tables should be given '
+                             'as follows: \"python MIX_HAPLOIDS -s monosomy HAPLOID1_AFR.obs.p HAPLOID2_EUR.obs.p\". ')
 
+The script MIX_HAPLOIDS.py simulates an observation table of disomy and monosomy, based on mixtures of haploid sequences. 
 We demonstrate the script with the following arguments and flags:
 
-`python3 MIX_HAPLOIDS.py HAPLOID1.obs.p HAPLOID2.obs.p HAPLOID3.obs.p --depth 0.01 --read-length 36 --scenarios monosomy,SPH,disomy,BPH`,
+`python3 MIX_HAPLOIDS.py HAPLOID1.obs.p HAPLOID2.obs.p HAPLOID3.obs.p --depth 0.1 --read-length 75 --scenarios monosomy disomy`,
 
 where the three first arguments are the filenames of observation tables created by MAKE_OBS_TAB for each haploid sequence. In addition, some of the following optional flags were used:
 
