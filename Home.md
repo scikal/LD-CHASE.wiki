@@ -249,7 +249,7 @@ where the three first arguments are the filenames of observation tables created 
 | --- | --- |
 | `--depth <FLOAT>` | _The average coverage per homolog (the coverage for disomy is twice the given value). Default value 0.1_ |
 | `--read-length <INT>` | _The number of base pairs (bp) sequenced from a DNA fragment. Default value 36._ |
-| `--scenarios <LIST OF STRINGS>` | _The simulation supports two scenarios disomy and monosomy. Default scenario is disomy. Giving a both scenarios, e.g. "disomy monosomy" would create a batch of simulations. In batch mode, the first observation table would be used to simulate monosomy._ |
+| `--scenarios <STR>` | _The simulation supports two scenarios disomy and monosomy. Default scenario is disomy. Giving a both scenarios, e.g. "disomy monosomy" would create a batch of simulations. In batch mode, the first observation table would be used to simulate monosomy._ |
 | `--output-filename <FILENAME>` | _The output filename. The default filename is a combination of three obs filenames._ |
 | `--compress <gz/bz2/unc>` | _Output compressed via gzip, bzip2 or uncompressed. Default is uncompressed._ |
 | `--transitions <STR,FLOAT,FLOAT,...,FLOAT,>` | _Relevant only for transitions scenario. Introduces transitions between SPH and BPH along the chromosome. The locations of the transition is determined by a fraction of chromosome length, ranging between 0 to 1. For example a BPH-SPH-BPH transition that equally divides the chromosomes is exressed as BPH,0.333,0.666 and, similarly, a SPH-BPH transition at the middle of the chromosome is expressed as SPH,0.5. In addition, giving a list of cases, e.g. \"SPH,0.2 SPH,0.4 SPH,0.6\" would create a batch of three simulations._ |
