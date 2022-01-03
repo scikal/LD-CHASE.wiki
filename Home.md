@@ -11,7 +11,7 @@
 [Stage 5: Plot log-likelihood ratio vs. chromosomal position](#plot_llr)
 
 #### Additional documentation
-[Simulating various forms of trisomy](#simulate) \
+[Simulating sequences of disomy and monosomy](#simulate) \
 [Balanced ROC analysis](#ROC_analysis) \
 [Description of the IMPUTE2 format for reference panels](#IMPUTE2) \
 [Generating IMPUTE2 reference panels from a VCF file](#"VCF2IMPUTE")
@@ -204,10 +204,10 @@ aneuploidy landscapes.  In addition, the following flags are supported:
 | `--pairs` | _Plots the LLR between scenario A and scenario B along the chromosome. The possible pairs are: BPH,DISOMY; DISOMY,SPH; SPH,MONOSOMY; DISOMY,MONOSOMY; BPH,SPH. In addition, giving a list of pairs would plot the LLR of each pair in the same figure, e.g. "BPH,SPH SPH,MONOSOMY". The default value is BPH,SPH._ |
 | `--bins` | _The numbers of bins the chromosome is divided into. The default value is 10._ |
 
-# Simulating various forms of trisomy #
+# Simulating sequences of disomy and monosomy #
 <a name="simulate"/>
 
-To further demonstrate and evaluate LD-PGTA and other methods, it can be useful to simulate trisomies (as well as other ploidy configurations) with various haplotype patterns. This can be accomplished by drawing haplotypes from a reference panel such as the 1000 Genomes Project, and mixing them in defined proportions.
+To further demonstrate and evaluate Contrast-Crossovers and other methods, it can be useful to simulate disomies and monosomies with various ancestral makeup. This can be accomplished by drawing haplotypes from a reference panel such as the 1000 Genomes Project, and mixing them in defined proportions.
 
 ## Creating mixtures of haploid sequences ##
 
