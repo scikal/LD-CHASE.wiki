@@ -217,8 +217,7 @@ if __name__ == "__main__":
     parser.add_argument('obs_filenames', metavar='OBS_FILENAME', type=str, nargs='+',
                         help='Pickle files created by EXTRACT_GENOTYPES, containing base observations at known SNP positions. '
                              'When simulating monosomy, the first given haploid would serve as the duplicated homolog.')
-    parser.add_argument('-d', '--depth', type=float,
-                        metavar='FLOAT', default=0.1,
+
                         help='The average coverage per homolog (the coverage for disomy is twice the given value). Default value 0.1')
     parser.add_argument('-l', '--read-length', type=int,
                         metavar='INT', default=36,
@@ -248,9 +247,9 @@ where the three first arguments are the filenames of observation tables created 
 
 | Optional argument  | Description |
 | --- | --- |
-| `--depth <FLOAT>` | _The average coverage for the whole chromosome.  Default value 0.1_ |
+| `--depth <FLOAT>` | _The average coverage per homolog (the coverage for disomy is twice the given value). Default value 0.1_ |
 | `--read-length <INT>` | _The number of base pairs (bp) sequenced from a DNA fragment. Default value 36._ |
-| `--scenarios <LIST OF STRINGS>` | _The simulation supports five scenarios: monosomy/disomy/SPH/BPH/transitions. Default scenario is disomy. Giving a list of scenarios, e.g. \"SPH BPH\" would create a batch of simulations._ |
+| `--scenarios <LIST OF STRINGS>` | _The simulation supports two scenarios disomy and monosomy. Default scenario is disomy. Giving a both scenarios, e.g. "disomy monosomy" would create a batch of simulations. In batch mode, the first observation table would be used to simulate monosomy._ |
 | `--output-filename <FILENAME>` | _The output filename. The default filename is a combination of three obs filenames._ |
 | `--compress <gz/bz2/unc>` | _Output compressed via gzip, bzip2 or uncompressed. Default is uncompressed._ |
 | `--transitions <STR,FLOAT,FLOAT,...,FLOAT,>` | _Relevant only for transitions scenario. Introduces transitions between SPH and BPH along the chromosome. The locations of the transition is determined by a fraction of chromosome length, ranging between 0 to 1. For example a BPH-SPH-BPH transition that equally divides the chromosomes is exressed as BPH,0.333,0.666 and, similarly, a SPH-BPH transition at the middle of the chromosome is expressed as SPH,0.5. In addition, giving a list of cases, e.g. \"SPH,0.2 SPH,0.4 SPH,0.6\" would create a batch of three simulations._ |
