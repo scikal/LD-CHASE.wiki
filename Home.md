@@ -218,15 +218,6 @@ To further demonstrate and evaluate Contrast-Crossovers and other methods, it ca
 
 ## Creating mixtures of haploid sequences ##
 
-    parser.add_argument('-c', '--compress', metavar='gz/bz2/unc', type=str, default='unc',  choices=['gz','bz2','unc'],
-                        help='Output compressed via gzip, bzip2 or uncompressed. Default is uncompressed.')
-    parser.add_argument('-a', '--distant-admixture', metavar='FLOAT FLOAT', nargs='+', default=[],
-                        help='Assume a distant admixture with a certain ancestry proportion, e.g, AFR 0.8 EUR 0.2. '
-                             'In addition, the order of observation tables that are given as arguments is important; '
-                             'Odd positions are associated with population 1, while even positions with population 2. '
-                             'For example, in order to simulate a monosomy case the observation tables should be given '
-                             'as follows: \"python MIX_HAPLOIDS -s monosomy HAPLOID1_AFR.obs.p HAPLOID2_EUR.obs.p\". ')
-
 The script MIX_HAPLOIDS.py simulates an observation table of disomy and monosomy, based on mixtures of haploid sequences.
 We demonstrate the script with the following arguments and flags:
 
@@ -241,11 +232,7 @@ where the three first arguments are the filenames of observation tables created 
 | `--scenarios <STR>` | _The simulation supports two scenarios disomy and monosomy. Default scenario is disomy. Giving a both scenarios, e.g. "disomy monosomy" would create a batch of simulations. In batch mode, the first observation table would be used to simulate monosomy._ |
 | `--output-filename <FILENAME>` | _Output filename. The default filename includes all the sample IDs associated with the given observation tables._ |
 | `--compress <gz/bz2/unc>` | _Output compressed via gzip, bzip2 or uncompressed. Default is uncompressed._ |
-|`--distant-admixture <FLOAT FLOAT>` | _Assume a distant admixture with a certain ancestry proportion, e.g, AFR 0.8 EUR 0.2.
-In addition, the order of observation tables that are given as arguments is important;
-Odd positions are associated with population 1, while even positions with population 2.
-For example, in order to simulate a monosomy case the observation tables should be given
-as follows: "python MIX_HAPLOIDS -s monosomy HAPLOID1_AFR.obs.p HAPLOID2_EUR.obs.p_" |
+|`--distant-admixture <FLOAT FLOAT>` | _Assume a distant admixture with a certain ancestry proportion, e.g, AFR 0.8 EUR 0.2. In addition, the order of observation tables that are given as arguments is important; Odd positions are associated with population 1, while even positions with population 2. For example, in order to simulate a monosomy case the observation tables should be given as follows: "python MIX_HAPLOIDS -s monosomy HAPLOID1_AFR.obs.p HAPLOID2_EUR.obs.p_" |
 
 ## Create haploid-like observation table using phased genotypes from VCF files.
 
