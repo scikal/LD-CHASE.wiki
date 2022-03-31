@@ -135,8 +135,9 @@ In addition, the following flags are supported:
 
 | Optional argument  | Description |
 | --- | --- |
+|`--ignore-duplicates` | _Ignore multiple records with the same chromosomal position._ |
 | `--output-directory <PATH>` | _The directory in which the reference panel would be created._ |
-| `--force-module cyvcf2/bcftools/pysam`| _By deafult cyvcf2 module would be used. This allows to use pysam or bcftools instead._ |
+| `--force-module cyvcf2/bcftools/pysam`| _By default cyvcf2 module would be used. This allows to use pysam or bcftools instead._ |
 
 
 # Stage 3: Tabulation of allele observations at known SNPs #
