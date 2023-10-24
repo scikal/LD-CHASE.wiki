@@ -29,8 +29,7 @@ Our method overcomes the sparsity of the sequencing data by exploiting its inher
 
 **For more information:**
 > Daniel Ariad, Svetlana Madjunkova, Mitko Madjunkov, Siwei Chen, Rina Abramov, Clifford Librach, Rajiv C McCoy
-``Aberrant landscapes of maternal meiotic crossovers contribute to aneuploidies in human embryos'' | [[bioRxiv, 2023.06.07.543910](https://www.biorxiv.org/content/10.1101/2023.06.07.543910v2)](https://www.biorxiv.org/content/10.1101/2023.06.07.543910v2) 
-
+``Aberrant landscapes of maternal meiotic crossovers contribute to aneuploidies in human embryos'' | [bioRxiv, 2023.06.07.543910](https://www.biorxiv.org/content/10.1101/2023.06.07.543910v2)
 > Daniel Ariad, Stephanie M. Yan, Andrea R. Victor, Frank L. Barnes, Christo G. Zouves, Manuel Viotti, Rajiv C. McCoy. “Haplotype-aware inference of human chromosome abnormalities” | [PNAS November 16, 2021 118 (46) e2109307118](https://doi.org/10.1073/pnas.2109307118) | [bioRxiv:10.1101/2021.05.18.444721](https://www.biorxiv.org/content/10.1101/2021.05.18.444721v3) | [The study is summarized in this poster](http://ariad.org/_media/research/posters/ld_pgta_poster.pdf)
 
 # Stage 1: Sequence alignment #
